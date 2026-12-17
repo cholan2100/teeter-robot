@@ -1,7 +1,7 @@
 // Teeter balancer with a web page for tuning: teeter_balance.ino plus WiFi. Same filter, same PID, same serial
 // commands; the page (web_ui.ino) only sends those commands and plots what the robot reports.
 // Board: "ESP32 Dev Module" (esp32 core 2.x or 3.x). Run on the snap-body robot, 2026-12-04: PID balance, the page,
-// joining WiFi, the two-pose IMU mounting and driving. NOT yet run on hardware: the policy (shadow or driving).
+// joining WiFi, the two-pose IMU mounting and driving. Also run on the robot: the policy, handed over from the PID (balances, with jitter).
 //
 // Use: power on holding it upright and still (gyro calibration, LED goes to a slow blink). Join the WiFi network
 // "teeter" (password in web_ui.ino), open http://192.168.4.1. The motor is OFF until you press Enable on

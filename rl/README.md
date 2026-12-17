@@ -1,9 +1,10 @@
 # A learned policy in place of the PID
 
-> **Trained and tested in simulation only.** The policy has not driven the real robot. The simulator's motor
+> **Balances the real robot, with jitter.** Handed over from the PID, the policy kept the robot up, but its command
+> is busier than the PID's. The simulator's motor
 > numbers are estimates, and the one comparison there is says they are off: the gains tuned by hand on the real
 > robot balance it well, and the same gains balance only a minority of the simulated robots (see `evaluate.py`).
-> Run the policy in shadow first (below) and fit the simulator to logs before trusting it.
+> Run the policy in shadow first (below), and fit the simulator to logs to smooth it out.
 
 Teeter normally balances on a PID. This folder trains a small neural network to do the PID's job: read the
 same numbers the firmware already has, 100 times a second, and output the motor command. It also takes the drive
@@ -36,7 +37,7 @@ robots (`evaluate.py`, full table in `../out/rl_eval.json`):
 Two warnings in that table. The robot's own gains fail on a third of the simulated robots, so the simulator is not
 the robot yet. And the policy's command is ten times busier than the hand-tuned PID's; the simulator's default PID
 was that busy too, and on the real robot it jittered. Expect the same from this policy until the simulator is
-fitted and it is retrained.
+fitted and it is retrained. On the real robot it did just that: handed over from the PID, it balanced, and it jittered.
 
 ## What the policy sees
 

@@ -9,8 +9,8 @@ Website with the step-by-step guides: https://teeter.buildrobotz.com
 ![Teeter's snap-together body](out/snap/render_snap.png)
 
 **Status:** built, and balancing on the PID: on 2026-12-04 the robot stood on gains tuned by hand through the
-`teeter_web` page and drove forward and back. The learned policy is trained and tested in simulation only, and the
-60 s PID pass test has not been recorded yet.
+`teeter_web` page and drove forward and back. The learned policy, trained in simulation, has also balanced the real
+robot after a handover from the PID, with more jitter than the PID. The 60 s PID pass test has not been recorded yet.
 
 ## Three parts
 

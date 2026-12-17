@@ -13,7 +13,7 @@ fact: pid_still = out/rl_eval.json: \"pid_sim\": \" *(\d+ of \d+)
 fact: fall_deg = firmware/teeter_web/teeter_web.ino: FALL_DEG = (\d+)(?:\.0)?f
 fact: rob_still = out/rl_eval.json: \"pid_robot\": \" *(\d+ of \d+)
 ---
-[[warning Simulation only | The policy has been trained and tested in simulation only. It has not driven the real robot. The simulator's motor numbers are estimates, and the one comparison so far says they are off: the gains tuned by hand on the real robot balance it well, but balance only {{rob_still}} simulated robots. Run the policy in shadow first, and expect to fit the simulator to your robot before you hand over.]]
+[[warning Expect jitter | The policy balances the real robot after a handover from the PID, but it jitters more than the PID. The simulator's motor numbers are estimates, and the one comparison so far says they are off: the gains tuned by hand on the real robot balance it well, but balance only {{rob_still}} simulated robots. Run the policy in shadow first, and fit the simulator to your robot to calm it down.]]
 
 **What you train.** A network with {{obs}} inputs, two layers of {{hid}} and one output takes the PID's place: 100 times a second it reads the same numbers the firmware already has (pitch, pitch rate, estimated wheel speed and position, the drive target, its last command) and outputs the motor command. Training runs thousands of simulated robots, each with different mass, motor strength, gearbox slack and sensor errors, and rewards the network for keeping them upright and still. In the run that made `rl/policies/teeter.zip`, standing still for 20 s, the policy kept {{pol_still}} random simulated robots up against {{pid_still}} for the PID with the simulator's gains.
 
