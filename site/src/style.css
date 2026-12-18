@@ -233,3 +233,33 @@ footer .layout>div{max-width:var(--measure)}
 .hero2 video{object-fit:cover}
 @media (max-width:860px){.hero2{grid-template-columns:1fr}}
 .vbar[hidden]{display:none}
+
+/* The email signup on the public pages (a brz-mail form embedded with data-brz-look="plain"). The embed draws:
+   .brz-plain > p.brz-h, form.brz-form > p.brz-msg, .brz-field (label + input), button.brz-btn, p.brz-sm, p.brz-consent. */
+.signup{margin:2rem 0;padding:1.25rem 1.25rem 1rem;background:var(--raised);border:2px solid var(--link-a);border-radius:8px}
+.signup h2{margin-top:0}
+.signup .src{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin:.75rem 0 0}
+.brz-plain{display:flex;flex-direction:column;gap:.6rem}
+.brz-plain .brz-h{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.brz-plain .brz-form{display:grid;grid-template-columns:1fr;gap:.6rem}
+.brz-plain .brz-field{display:flex;flex-direction:column;gap:.3rem}
+.brz-plain .brz-field label{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.brz-plain .brz-opt{text-transform:none;letter-spacing:0}
+.brz-plain input,.brz-plain select{font:inherit;font-size:1rem;padding:.65rem .7rem;min-height:2.75rem;border:1px solid var(--rule);background:var(--surface);color:var(--ink);width:100%;border-radius:6px}
+.brz-plain input[aria-invalid="true"]{border-color:var(--latch)}
+.brz-plain .brz-btn{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:.75rem 1.1rem;min-height:2.75rem;border:0;background:var(--link-a);color:#fff;cursor:pointer;width:100%;border-radius:6px}
+.brz-plain .brz-btn:hover{background:var(--ink)}
+.brz-plain .brz-btn[disabled]{opacity:.55;cursor:progress}
+.brz-plain .brz-msg{margin:0}
+.brz-plain .brz-msg.brz-ok{color:var(--ok)}
+.brz-plain .brz-msg.brz-bad{color:var(--latch)}
+.brz-plain .brz-sm,.brz-plain .brz-consent{font-family:var(--mono);font-size:.7rem;color:var(--muted);line-height:1.5;margin:0}
+
+/* Printing a guide (site/make_pdf.py prints the kit's guides to one PDF): the page only, no navigation. */
+@media print{
+  .crumb,header.top,.rail,.pager,footer,.subnav,.viewer,.vbar,.hint,.onpage,.toc{display:none!important}
+  .layout{display:block!important}
+  body{background:#fff;font-size:11pt}
+  h2,h3{break-after:avoid} figure,.check,.ifnot,tr{break-inside:avoid}
+  a{color:inherit}
+}

@@ -4,7 +4,8 @@ Teeter is a small balancing robot for learning robotics: one TT gearmotor with a
 two 18650 cells, an ESP32, an MPU-6050 IMU and an MX1508 motor driver, in a printed body that snaps together.
 You build it, balance it with a PID loop, then train a neural network in simulation to do the same job.
 
-Website with the step-by-step guides: https://teeter.buildrobotz.com
+Website: https://teeter.buildrobotz.com. The step-by-step guides, as web pages and as one PDF with the print files and
+wiring sheet, come by email from https://teeter.buildrobotz.com/guide/. The same guides are in `guide/` here.
 
 ![Teeter's snap-together body](out/snap/render_snap.png)
 

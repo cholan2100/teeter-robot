@@ -3,6 +3,13 @@
     python site/build_site.py
     cd site/dist && python -m http.server 8000      # preview: the 3D viewer needs http, not file://
 
+Two parts (lead magnet, 2026-12-18). The public pages (site/dist/index.html, site/dist/guide/) say what the robot is and
+does and carry one email signup (a brz-mail form). The build kit (site/dist/kit/: the step-by-step guides, the
+reference pages and teeter-build-kit.zip) is what the signup email links to. It is unlisted and noindex, not secret:
+the repository stays public. The old page addresses (build.html and so on) send visitors to the signup.
+guide/public/*.md are the public pages; guide/*.md are the kit. After a guide changes, run site/make_pdf.py and build
+again, so the zip carries the new PDF.
+
 Everything comes from the repository. guide/*.md are the pages (the front page and one step-by-step guide per part);
 their front matter lists the reference pages, which are rendered from the repo's own docs. Every number, table,
 picture and drawing is pulled from the repo files at build time. The source format is described in guide/README.md:
@@ -25,7 +32,13 @@ ORG, ORG_URL = 'BuildRobotz', 'https://buildrobotz.com'
 LICENCE = 'code MIT, docs and CAD CC BY-SA 4.0'
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC, DIST, GUIDE = ROOT / 'site' / 'src', ROOT / 'site' / 'dist', ROOT / 'guide'
+SRC, PUBLIC, GUIDE = ROOT / 'site' / 'src', ROOT / 'site' / 'dist', ROOT / 'guide'
+KIT = 'kit'                     # the build kit's folder on the site; the signup email links to SITE_URL/kit/
+DIST = PUBLIC / KIT             # where copy_file and copy_img write: the kit while it is built, then the public pages
+PACK = f'{ROBOT.lower()}-build-kit.zip'
+GUIDE_PDF = ROOT / 'site' / 'pack' / f'{ROBOT.lower()}-build-guide.pdf'   # made by site/make_pdf.py
+# The email signup: a brz-mail form (form key, address). Its embed reads utm_* from the page's own address.
+FORM_KEY, MAIL_URL = 'teeter-guide', 'https://mail.buildrobotz.com'
 MD = dict(extensions=['tables', 'fenced_code', 'sane_lists', 'toc'])
 BUILTIN = dict(robot=ROBOT, repo_url=REPO_URL, site_url=SITE_URL)
 COLORS = ('#e8862a', '#f2b84b', '#2a9ea8', '#cfcfc8')
@@ -117,7 +130,7 @@ def copy_img(p, crop=None, w=1100):
     """A picture as a JPEG in assets/, optionally cropped to (x0, y0, x1, y1)."""
     p = pathlib.Path(p)
     name = f'assets/{asset_name(p, crop)}.jpg'
-    if name not in IMG_SIZE:
+    if name not in IMG_SIZE or not (DIST / name).exists():   # the kit and the public pages each get a copy
         im = Image.open(p).convert('RGB')
         if crop:
             im = im.crop(crop)
@@ -376,6 +389,18 @@ def directive(pg, kind, args, tokens):
             problem(f'file {a[0]} missing'); return ''
         rel = p.resolve().relative_to(ROOT).as_posix()
         return f'<p class="files">{btns([(a[1] if len(a) > 1 else p.name, f"{REPO_URL}/blob/main/{rel}", False), ("Raw file", f"{REPO_URL}/raw/main/{rel}", False)])}</p>'
+    if kind == 'signup':
+        # [[signup Headline | one paragraph]]: the brz-mail form. Signing up sends one email with the link to the kit.
+        form = f'{MAIL_URL}/p/{FORM_KEY}'
+        return (f'<section class="signup" id="get-the-guide"><h2>{html.escape(a[0])}</h2>'
+                + (f'<p>{html.escape(a[1])}</p>' if len(a) > 1 else '')
+                + f'<div data-brz-form="{FORM_KEY}" data-brz-look="plain"></div>'
+                f'<script src="{MAIL_URL}/f/{FORM_KEY}/embed.js" async></script>'
+                f'<noscript><p>The sign-up form needs JavaScript. <a href="{form}">Sign up on this page instead.</a></p></noscript>'
+                f'<p class="src">Free. One email with the download link. Form not showing? <a href="{form}">Sign up here.</a></p></section>')
+    if kind == 'pack':
+        # [[pack label]]: the whole kit as one zip (made by make_pack once the pages are built)
+        return f'<p class="files">{btns([(a[0] if a else "Download the kit", PACK, True)])}</p>'
     if kind == 'download':
         p = ROOT / a[0]
         if not p.exists():
@@ -493,7 +518,7 @@ def page(slug, title, lede, label, body, rail):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(ROBOT if slug == "index" else label)} · {ROBOT} robot</title>
-<meta name="description" content="{html.escape(lede)}">
+<meta name="description" content="{html.escape(lede)}"><meta name="robots" content="noindex">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(lede)}">
 <link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -518,23 +543,117 @@ var on=function(){{var k=0;hs.forEach(function(h,i){{if(h&&h.getBoundingClientRe
 
 
 def check_links():
-    pages = {p.name: p.read_text() for p in DIST.glob('*.html')}
+    pages = {p: p.read_text() for p in PUBLIC.rglob('*.html')}
     ids = {k: set(re.findall(r'\sid="([^"]+)"', v)) for k, v in pages.items()}
-    for name, t in pages.items():
+    for p, t in pages.items():
+        name = p.relative_to(PUBLIC).as_posix()
         for f, frag in re.findall(r'(?:href|src)="([^"#:]*)(?:#([^"]*))?"', t):
             if f.startswith(('http', 'mailto', 'data', '/')):
                 if f.startswith('/'):
                     problem(f'{name}: absolute link {f} (links must be relative)')
                 continue
-            f = f or name
-            if not (DIST / f).exists():
+            target = (p.parent / f).resolve() if f else p
+            if target.is_dir():
+                target = target / 'index.html'
+            if not target.exists():
                 problem(f'{name}: broken link {f}')
-            elif frag and f.endswith('.html') and frag not in ids.get(f, ()):
+            elif frag and target.suffix == '.html' and frag not in ids.get(target, ()):
                 problem(f'{name}: no #{frag} in {f}')
         for u in re.findall(r'data-models=\'([^\']+)\'', t):
             for mdl in json.loads(u):
-                if not (DIST / mdl['file']).exists():
+                if not (p.parent / mdl['file']).exists():
                     problem(f'{name}: viewer model {mdl["file"]} missing')
+
+
+def make_pack():
+    """The kit as one zip: the guide as a PDF, a parts list, a step checklist, the print files and the wiring sheet.
+    Fixed dates and order, so the zip only changes when a file in it does."""
+    import csv, io, zipfile
+    top = f'{ROBOT.lower()}-build-kit'
+    items = []
+    if GUIDE_PDF.exists():
+        items.append((f'{ROBOT} build guide.pdf', GUIDE_PDF.read_bytes()))
+    else:
+        print(f'  note: {GUIDE_PDF.relative_to(ROOT)} not made yet; run site/make_pdf.py, then build again')
+    t = table('README.md', 'Parts') or ''
+    rows = [[c.strip().strip('*') for c in r.strip().strip('|').split('|')] for r in t.strip().splitlines() if not re.match(r'^\|[\s:|-]+\|$', r.strip())]
+    buf = io.StringIO(); csv.writer(buf).writerows(rows)
+    items.append(('parts.csv', buf.getvalue().encode()))
+    lines = [f'# {ROBOT} build checklist', '', f'Tick each check before the next step. The full steps: {SITE_URL}/{KIT}/', '']
+    for g in GUIDES:
+        lines += [f'## {g.title}', '']
+        for n, (title, text) in enumerate(re.findall(r'^## ([^\n]+)\n(.*?)(?=^## |^# |\Z)', g.fill(g.body), re.S | re.M), 1):
+            chk = re.search(r'^\*\*Check:\*\*\s*(.+?)(?=\n\s*\n|\n\*\*If it does not work|\Z)', text, re.S | re.M)
+            lines.append(f'- [ ] {n}. {title.strip()}' + (f'\n      Check: {" ".join(chk.group(1).split())}' if chk else ''))
+        lines.append('')
+    items.append(('checklist.md', '\n'.join(lines).encode()))
+    for f in files('out/snap/print/*.stl'):
+        items.append((f'print/{f.name}', f.read_bytes()))
+    items.append(('wiring_page.pdf', (ROOT / 'docs' / 'wiring_page.pdf').read_bytes()))
+    items.append(('README.txt', (f'{ROBOT}: the build kit\n\nThe step-by-step guide on the web: {SITE_URL}/{KIT}/\n'
+                                 f'The code and firmware: {REPO_URL}\n\n{ROBOT} is from {ORG} ({ORG_URL}). Code MIT; documents, drawings '
+                                 f'and print files CC BY-SA 4.0. Building it involves lithium-ion cells, soldering and moving parts: '
+                                 f'check each step with a meter and build at your own risk.\n').encode()))
+    with zipfile.ZipFile(DIST / PACK, 'w', zipfile.ZIP_DEFLATED) as z:
+        for name, data in items:
+            info = zipfile.ZipInfo(f'{top}/{name}', date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED; info.external_attr = 0o644 << 16
+            z.writestr(info, data)
+
+
+def public_page(pg, body, base=''):
+    """A public page: no guide navigation, the signup, and links into the kit nowhere."""
+    scripts = VIEWER_JS.replace('src="assets/', f'src="{base}assets/') if 'class="viewer"' in body else ''
+    body = sized(body)
+    canon = SITE_URL + '/' + ('' if pg.slug == 'index' else f'{pg.slug}/')
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(pg.title)}</title>
+<meta name="description" content="{html.escape(pg.lede)}"><link rel="canonical" href="{canon}">
+<meta property="og:title" content="{html.escape(pg.title)}"><meta property="og:description" content="{html.escape(pg.lede)}">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="{base}assets/style.css"></head>
+<body>
+<!-- utm_* tags on links to this page are read by the signup form's embed: no redirect here, and nothing may rewrite the address. -->
+<div class="crumb"><div class="wrap"><a href="{ORG_URL}/">{ORG}</a><span aria-hidden="true">/</span><a href="{ORG_URL}/robots/">Robots</a><span aria-hidden="true">/</span><span>{ROBOT}</span></div></div>
+<header class="top"><div class="wrap"><a class="brand" href="{base}index.html">{ROBOT}<span>.</span></a><nav aria-label="Pages"><a href="{base}index.html"{' aria-current="page"' if pg.slug == 'index' else ''}>The robot</a><a href="{base}guide/"{' aria-current="page"' if pg.slug == 'guide' else ''}>Get the build guide</a></nav></div></header>
+<div class="wrap layout public"><aside class="rail"></aside><main>
+<header><div class="eyebrow">{ORG} robot</div><h1>{html.escape(pg.title)}</h1><p class="lede">{html.escape(pg.lede)}</p></header>
+{body}
+</main></div>
+<footer><div class="wrap layout"><div></div><div>{ROBOT} is an open robot from <a href="{ORG_URL}/">{ORG}</a>. Code, print files and firmware: <a href="{REPO_URL}">{REPO_URL.split("//")[1]}</a> ({LICENCE}).<br>
+<a href="{ORG_URL}/robots/">More robots to build</a> · <a href="{ORG_URL}/">Learn robotics with {ORG}</a></div></div></footer>
+{scripts}
+</body></html>"""
+
+
+def build_public():
+    """The public pages into site/dist/, after the kit: what the robot is and does, and the signup."""
+    global DIST
+    DIST = PUBLIC
+    (PUBLIC / 'assets').mkdir(parents=True, exist_ok=True)
+    for f in ('style.css', 'viewer.js'):
+        shutil.copy(SRC / f, PUBLIC / 'assets' / f)
+    BUILTIN['steps'] = str(sum(g.steps for g in GUIDES))
+    for src in sorted((GUIDE / 'public').glob('*.md')):
+        pg = Page(src)
+        base = '' if pg.slug == 'index' else '../'
+        htm, _ = render_md(pg, pg.fill(pg.body), [])
+        if base:   # one folder down: point the page's own assets and models up a level
+            htm = re.sub(r'((?:src|href)=")(?![a-z]+:|#|/|\.\./)', r'\g<1>' + base, htm)
+            htm = re.sub(r'("file": ")(?!https?:)', r'\g<1>' + base, htm)
+        out = PUBLIC / ('index.html' if pg.slug == 'index' else f'{pg.slug}/index.html')
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(public_page(pg, f'<section class="prose">{htm}</section>', base))
+    # The guide's old addresses (linked from other robots, lessons and posts) now lead to the signup.
+    for slug in [g.slug for g in GUIDES] + [r['slug'] for r in REFS]:
+        (PUBLIC / f'{slug}.html').write_text(
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{ROBOT} build guide</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE_URL}/guide/">'
+            f'<meta http-equiv="refresh" content="0; url=guide/"></head><body><p>The {ROBOT} build guide now comes by email: '
+            f'<a href="guide/">get it here</a>.</p></body></html>\n')
+    # No robots.txt Disallow for the kit: crawlers must fetch its pages to see their noindex.
 
 
 def main():
@@ -549,8 +668,8 @@ def main():
         for spec in r['src'].split(' + '):
             if '#' not in spec:
                 SITE.setdefault(spec.strip(), f'{r["slug"]}.html')
-    if DIST.exists():
-        shutil.rmtree(DIST)
+    if PUBLIC.exists():
+        shutil.rmtree(PUBLIC)
     (DIST / 'assets').mkdir(parents=True)
     for f in ('style.css', 'viewer.js'):
         shutil.copy(SRC / f, DIST / 'assets' / f)
@@ -562,11 +681,13 @@ def main():
         body, rail = render_ref(r)
         title = f'{r["label"]}'
         (DIST / f'{r["slug"]}.html').write_text(page(r['slug'], title, r['opts'].get('lede', ''), f'Reference · {r["label"]}', body, rail))
-    (DIST / 'CNAME').write_text(SITE_URL.split('//')[1] + '\n')
-    (DIST / '.nojekyll').write_text('')
+    make_pack()
+    build_public()
+    (PUBLIC / 'CNAME').write_text(SITE_URL.split('//')[1] + '\n')
+    (PUBLIC / '.nojekyll').write_text('')
     check_links()
-    n = sum(1 for f in DIST.rglob('*') if f.is_file()); size = sum(f.stat().st_size for f in DIST.rglob('*') if f.is_file())
-    print(f'built {1 + len(GUIDES)} pages + {len(REFS)} reference pages, {n} files, {size / 1e6:.1f} MB -> {DIST}')
+    n = sum(1 for f in PUBLIC.rglob('*') if f.is_file()); size = sum(f.stat().st_size for f in PUBLIC.rglob('*') if f.is_file())
+    print(f'built the kit ({1 + len(GUIDES)} pages + {len(REFS)} reference pages, {PACK}) and the public pages, {n} files, {size / 1e6:.1f} MB -> {PUBLIC}')
     if PROBLEMS:
         print(f'\n{len(PROBLEMS)} problem(s); fix them and build again.')
         sys.exit(1)

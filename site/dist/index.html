@@ -1,140 +1,33 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teeter · Teeter robot</title>
-<meta name="description" content="One motor, two wheels and a printed body that snaps together. Build it, balance it with a PID, then train a neural network to balance it.">
+<title>Teeter, a balancing robot to learn robotics on</title>
+<meta name="description" content="One motor, two wheels and a printed body that snaps together. Build it, balance it with a PID, then train a neural network to balance it."><link rel="canonical" href="https://teeter.buildrobotz.com/">
 <meta property="og:title" content="Teeter, a balancing robot to learn robotics on"><meta property="og:description" content="One motor, two wheels and a printed body that snaps together. Build it, balance it with a PID, then train a neural network to balance it.">
 <link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/style.css"></head>
 <body>
+<!-- utm_* tags on links to this page are read by the signup form's embed: no redirect here, and nothing may rewrite the address. -->
 <div class="crumb"><div class="wrap"><a href="https://buildrobotz.com/">BuildRobotz</a><span aria-hidden="true">/</span><a href="https://buildrobotz.com/robots/">Robots</a><span aria-hidden="true">/</span><span>Teeter</span></div></div>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">Teeter<span>.</span></a><nav aria-label="Pages"><a href="index.html" aria-current="page">Overview</a><a href="build.html">Build</a><a href="pid.html">PID</a><a href="rl.html">RL</a><a href="body.html">The body</a><a href="electronics.html">Electronics</a><a href="simulation.html">Simulation</a></nav></div></header>
-<div class="wrap layout"><aside class="rail"><nav class="onpage" aria-label="On this page"><div class="label">On this page</div><ol><li class="h2"><a href="#three-parts-in-order">Three parts, in order</a></li><li class="h2"><a href="#parts-and-files">Parts and files</a></li><li class="h2"><a href="#related-robots">Related robots</a></li></ol></nav></aside><main>
-<header><div class="eyebrow">BuildRobotz robot · Overview</div><h1>Teeter, a balancing robot to learn robotics on</h1><p class="lede">One motor, two wheels and a printed body that snaps together. Build it, balance it with a PID, then train a neural network to balance it.</p></header>
-<details class="toc"><summary>On this page</summary><ol><li class="h2"><a href="#three-parts-in-order">Three parts, in order</a></li><li class="h2"><a href="#parts-and-files">Parts and files</a></li><li class="h2"><a href="#related-robots">Related robots</a></li></ol></details><section class="prose"><section class="wide hero2"><figure class="hero"><video src="assets/video/teeter_balancing.mp4" poster="assets/video/teeter_balancing.jpg" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>Teeter balancing on its PID.</figcaption></figure><figure class="hero"><div class="viewer" data-models='[{"label": "Teeter", "file": "models/teeter.glb"}]'><canvas class="view"></canvas><span class="hint">drag to turn · scroll to zoom</span></div><div class="bar vbar" hidden></div><figcaption>The design in 3D. Drag to turn it.</figcaption></figure></section>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Teeter<span>.</span></a><nav aria-label="Pages"><a href="index.html" aria-current="page">The robot</a><a href="guide/">Get the build guide</a></nav></div></header>
+<div class="wrap layout public"><aside class="rail"></aside><main>
+<header><div class="eyebrow">BuildRobotz robot</div><h1>Teeter, a balancing robot to learn robotics on</h1><p class="lede">One motor, two wheels and a printed body that snaps together. Build it, balance it with a PID, then train a neural network to balance it.</p></header>
+<section class="prose"><section class="wide hero2"><figure class="hero"><video src="assets/video/teeter_balancing.mp4" poster="assets/video/teeter_balancing.jpg" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>Teeter balancing on its PID.</figcaption></figure><figure class="hero"><div class="viewer" data-models='[{"label": "Teeter", "file": "models/teeter.glb"}]'><canvas class="view"></canvas><span class="hint">drag to turn · scroll to zoom</span></div><div class="bar vbar" hidden></div><figcaption>The design in 3D. Drag to turn it.</figcaption></figure></section>
 <p>Teeter stands on two wheels that share one motor shaft. It falls over unless a control loop keeps driving the wheels under it, so it is a good first robot for learning how sensing, control and learning fit together.</p>
 <dl class="facts"><div><dt>Parts</dt><dd>about $31</dd></div><div><dt>Mass</dt><dd>about 253 g</dd></div><div><dt>Height</dt><dd>170 mm</dd></div><div><dt>Printed</dt><dd>24 g of PLA, no screws</dd></div><div><dt>Control loop</dt><dd>400 Hz on an ESP32</dd></div></dl>
+<h2 id="what-you-do-with-it">What you do with it</h2>
+<ol>
+<li><strong>Build it.</strong> Print three parts, snap them together, wire the ESP32, the IMU and the motor driver, and power it up one check at a time.</li>
+<li><strong>Balance it with a PID.</strong> Flash the balancer and tune its gains from a web page on your phone until it stands on its own.</li>
+<li><strong>Teach it to balance.</strong> Train a policy in a MuJoCo simulation, check it against the PID, then run it on the robot.</li>
+</ol>
+<section class="signup" id="get-the-guide"><h2>Get the build guide</h2><p>The step-by-step guide, free by email. 26 steps across the three parts, each with one check so you know it worked before you move on. With it come the parts list with prices, the three print files and the one-page wiring sheet.</p><div data-brz-form="teeter-guide" data-brz-look="plain"></div><script src="https://mail.buildrobotz.com/f/teeter-guide/embed.js" async></script><noscript><p>The sign-up form needs JavaScript. <a href="https://mail.buildrobotz.com/p/teeter-guide">Sign up on this page instead.</a></p></noscript><p class="src">Free. One email with the download link. Form not showing? <a href="https://mail.buildrobotz.com/p/teeter-guide">Sign up here.</a></p></section>
 <div class="note refnote"><b>Where it stands</b>Built, and balancing on the PID: on 2026-12-04 the robot stood on gains tuned by hand through the <code>teeter_web</code> page and drove forward and back. The learned policy, trained in simulation, has also balanced the real robot after a handover from the PID, with more jitter than the PID. The 60 s PID pass test has not been recorded yet.</div>
-<h2 id="three-parts-in-order">Three parts, in order</h2>
-<ol class="path"><li><a href="build.html"><span class="n">1</span><b>Build the robot</b><span>From a parts list to a wired robot whose motor turns both ways. Print, snap together, wire, power up, motor test.</span><small>12 steps</small></a></li><li><a href="pid.html"><span class="n">2</span><b>Balance it with a PID</b><span>Flash the balancer, tell it how the IMU is mounted, and tune the gains from a web page on your phone until it stands on its own.</span><small>7 steps</small></a></li><li><a href="rl.html"><span class="n">3</span><b>Train a policy with reinforcement learning</b><span>Train a small neural network in a MuJoCo simulation of Teeter, check it against the PID, put it on the ESP32 and run it beside the PID.</span><small>7 steps</small></a></li></ol>
-<p>Each step in a guide is one thing to do and one check that it worked. Do not start the next step until the check passes.</p>
-<h2 id="parts-and-files">Parts and files</h2>
-<div class="tablewrap"><table class="stack">
-<thead>
-<tr>
-<th>Part</th>
-<th>Qty</th>
-<th>About</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td data-label="Part">Dual-shaft TT gearmotor 1:48</td>
-<td data-label="Qty">1</td>
-<td data-label="About">$3.00</td>
-</tr>
-<tr>
-<td data-label="Part">65 mm TT wheel</td>
-<td data-label="Qty">2</td>
-<td data-label="About">$4.00</td>
-</tr>
-<tr>
-<td data-label="Part">ESP32 DevKit (classic WROOM-32)</td>
-<td data-label="Qty">1</td>
-<td data-label="About">$7.00</td>
-</tr>
-<tr>
-<td data-label="Part">GY-521 MPU-6050</td>
-<td data-label="Qty">1</td>
-<td data-label="About">$2.60</td>
-</tr>
-<tr>
-<td data-label="Part">MX1508 motor driver</td>
-<td data-label="Qty">1</td>
-<td data-label="About">$1.60</td>
-</tr>
-<tr>
-<td data-label="Part">Mini360 buck (set to 5.0 V)</td>
-<td data-label="Qty">1</td>
-<td data-label="About">$0.90</td>
-</tr>
-<tr>
-<td data-label="Part">2S BMS with balancing</td>
-<td data-label="Qty">1</td>
-<td data-label="About">$1.60</td>
-</tr>
-<tr>
-<td data-label="Part">2 x 18650 holder, series</td>
-<td data-label="Qty">1</td>
-<td data-label="About">$1.75</td>
-</tr>
-<tr>
-<td data-label="Part">18650 cells</td>
-<td data-label="Qty">2</td>
-<td data-label="About">on hand</td>
-</tr>
-<tr>
-<td data-label="Part">PTC fuse 3 A, power switch</td>
-<td data-label="Qty">1 each</td>
-<td data-label="About">$1.30</td>
-</tr>
-<tr>
-<td data-label="Part">470 uF 16 V, 100 nF (2), 100k (3), 33k</td>
-<td data-label="Qty"></td>
-<td data-label="About">$0.95</td>
-</tr>
-<tr>
-<td data-label="Part">JST-XH 2-pin pair</td>
-<td data-label="Qty">2</td>
-<td data-label="About">$1.60</td>
-</tr>
-<tr>
-<td data-label="Part">DC 5.5 x 2.1 mm jack on a pigtail</td>
-<td data-label="Qty">1</td>
-<td data-label="About">$0.70</td>
-</tr>
-<tr>
-<td data-label="Part">Perfboard scrap, header pins, Dupont jumpers</td>
-<td data-label="Qty"></td>
-<td data-label="About">$1.35</td>
-</tr>
-<tr>
-<td data-label="Part">Zip ties, a hook-and-loop strap, wire</td>
-<td data-label="Qty"></td>
-<td data-label="About">$2.00</td>
-</tr>
-<tr>
-<td data-label="Part">A second hook-and-loop strap (both up to 12 mm wide), double-sided foam tape</td>
-<td data-label="Qty"></td>
-<td data-label="About">not priced</td>
-</tr>
-<tr>
-<td data-label="Part">PLA</td>
-<td data-label="Qty">24 g</td>
-<td data-label="About">$0.39</td>
-</tr>
-<tr>
-<td data-label="Part"><strong>Total</strong></td>
-<td data-label="Qty"></td>
-<td data-label="About"><strong>about $31</strong></td>
-</tr>
-</tbody>
-</table></div>
-<p>An 8.4 V Li-ion charger is extra if you do not have one. Everything else (code, print files, drawings) is in the repository.</p>
-<p class="files"><a class="btn" href="models/cheek.stl" download>cheek.stl</a> <a class="btn" href="models/rungs_shelf.stl" download>rungs_shelf.stl</a> <a class="btn" href="models/spine.stl" download>spine.stl</a></p>
-<p class="files"><a class="btn" href="assets/docs_wiring_page.pdf" download>Wiring sheet (PDF, one page)</a></p>
-<p><a href="https://github.com/buildrobotz/teeter-robot">The repository on GitHub</a></p>
 <h2 id="related-robots">Related robots</h2>
 <p><a href="https://tailwhip.buildrobotz.com">Tailwhip</a> is a larger balancing robot that reuses Teeter's electronics and firmware. <a href="https://ouro.buildrobotz.com">Ouro</a> is another BuildRobotz robot to build.</p></section>
-<div class="pager"><span></span><a href="build.html">Build &rarr;</a></div>
 </main></div>
-<footer><div class="wrap layout"><div></div><div>Teeter is an open robot from <a href="https://buildrobotz.com/">BuildRobotz</a>. Simulation figures are labelled as such. Building it involves lithium-ion cells, soldering and moving parts: check each step with a meter and build at your own risk. Code, print files and firmware: <a href="https://github.com/buildrobotz/teeter-robot">github.com/buildrobotz/teeter-robot</a> (code MIT, docs and CAD CC BY-SA 4.0).<br>
+<footer><div class="wrap layout"><div></div><div>Teeter is an open robot from <a href="https://buildrobotz.com/">BuildRobotz</a>. Code, print files and firmware: <a href="https://github.com/buildrobotz/teeter-robot">github.com/buildrobotz/teeter-robot</a> (code MIT, docs and CAD CC BY-SA 4.0).<br>
 <a href="https://buildrobotz.com/robots/">More robots to build</a> · <a href="https://buildrobotz.com/">Learn robotics with BuildRobotz</a></div></div></footer>
-<script>(function(){var a=document.querySelector('nav [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.clientWidth/2+a.offsetWidth/2;
-function op(){var t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));for(var e=t;e;e=e.parentElement)if(e.tagName==='DETAILS')e.open=true;if(t)t.scrollIntoView();}
-addEventListener('hashchange',op);op();
-var ls=[].slice.call(document.querySelectorAll('.onpage a'));if(ls.length&&'IntersectionObserver'in window){var hs=ls.map(function(l){return document.getElementById(decodeURIComponent(l.hash.slice(1)))});
-var on=function(){var k=0;hs.forEach(function(h,i){if(h&&h.getBoundingClientRect().top<120)k=i});ls.forEach(function(l,i){l.classList.toggle('here',i===k)})};addEventListener('scroll',on,{passive:true});on();}})();</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>

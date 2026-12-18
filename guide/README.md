@@ -9,6 +9,13 @@ The website is built from the files in this folder by `site/build_site.py`. Edit
 | `build.md` | Part 1: build the robot |
 | `pid.md` | Part 2: balance it with a PID |
 | `rl.md` | Part 3: reinforcement learning |
+| `public/index.md` | The public front page (`index.html`): what the robot is and does, and the email signup |
+| `public/guide.md` | The signup page (`guide/index.html`), where every video and post links |
+
+The guides and reference pages are built into `site/dist/kit/`, the build kit the signup email links to, with
+`teeter-build-kit.zip` (the guide as a PDF, parts list, step checklist, print files, wiring sheet). The kit is unlisted
+and noindex; the old page addresses (`build.html` and so on) lead to the signup. After a guide changes, run
+`site/make_pdf.py` (needs Chrome) and build again, so the zip carries the new PDF.
 
 ## Format
 
@@ -56,6 +63,9 @@ The body:
   - `[[svg path | caption]]` a drawing at full size
   - `[[file path | label]]` a link to a file in the repository on GitHub
   - `[[download path | label]]` a copy of a file served by the site, with a download button
+  - `[[signup Headline | paragraph]]` the email signup (the brz-mail form `FORM_KEY` in `site/build_site.py`). Its embed
+    reads `utm_*` from the page's own address, so never redirect a page that carries it
+  - `[[pack label]]` a download button for the kit zip (kit pages only)
 
 Paths are from the top of the repository. The robot's name, repository and site address are constants at the top
 of `site/build_site.py`, so the same files and builder can make a guide site for another robot.
