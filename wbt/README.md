@@ -10,4 +10,4 @@ Chassis and wheel collision shapes are simplified primitives for stable contacts
 
 Device names: `drive motor`, `axle position`, `imu accelerometer`, `imu gyro`.
 
-The active `teeter_idle` Python controller releases the drive motor with zero torque, so the robot falls under gravity without balancing. `teeter_balance` remains available for later work but is not selected by the world.
+The active `teeter_balance` Python controller starts from the world's upright spawn pose and uses the firmware-style complementary pitch filter and motor model with the hand-tuned snap-body gains (`kp 1.6`, `kd 0.19`, `ki 0.21`, `kv 2.01`, `kx 0.137`, dead zone `0.005`). It applies balancing torque immediately, re-arms after 500 ms within 5 degrees if disarmed, and coasts after the pitch exceeds 22 degrees. In Webots these gains produce a small underdamped fore-aft sway while holding balance.

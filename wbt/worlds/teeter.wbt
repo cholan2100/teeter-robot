@@ -33,13 +33,13 @@ Solid {
         metalness 0
       }
       geometry Box {
-        size 4 4 0.05
+        size 20 20 0.05
       }
     }
   ]
   name "ground"
   boundingObject Box {
-    size 4 4 0.05
+    size 20 20 0.05
   }
 }
 Robot {
@@ -401,5 +401,5 @@ Robot {
       -6.43499733e-07 2.97612555e-07 8.21373626e-07
     ]
   }
-  controller "teeter_idle"
+  controller "teeter_balance"
 }
