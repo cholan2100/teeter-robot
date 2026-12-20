@@ -2,6 +2,24 @@
 
 WorldInfo {
   basicTimeStep 2.5
+  randomSeed 1
+  contactProperties [
+    ContactProperties {
+      material1 "tyre"
+      material2 "ground"
+      coulombFriction [
+        0.9
+      ]
+      rollingFriction 0.0005 0 0
+      bounce 0.05
+      bounceVelocity 0.05
+      forceDependentSlip [
+        0.001
+      ]
+      softERP 0.2
+      softCFM 0.002
+    }
+  ]
 }
 Viewpoint {
   orientation -0.008721498549270207 0.00825524371569611 -0.9999278906072425 2.6383402746070836
@@ -38,6 +56,7 @@ Solid {
     }
   ]
   name "ground"
+  contactMaterial "ground"
   boundingObject Box {
     size 20 20 0.05
   }
@@ -180,15 +199,18 @@ Robot {
     Accelerometer {
       translation -6.13081866e-19 -0.016937386 0.118007276
       name "imu accelerometer"
+      resolution 0.001197
     }
     Gyro {
       translation -6.13081866e-19 -0.016937386 0.118007276
       name "imu gyro"
+      resolution 0.0002663
     }
     HingeJoint {
       jointParameters HingeJointParameters {
         axis 0 1 0
         dampingConstant 0.0004
+        staticFriction 0.001
       }
       device [
         RotationalMotor {
@@ -265,6 +287,7 @@ Robot {
           }
         ]
         name "driven axle and wheels"
+        contactMaterial "tyre"
         boundingObject Group {
           children [
             Pose {
