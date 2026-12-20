@@ -91,11 +91,14 @@ struct Config { uint32_t version; Gains g[2]; float deadzone, trimDeg, wNoload; 
 // 8.17 V instead of 21), the velocity loop's effective gain rose by 1.36x and
 // the back-and-forth rocking got faster.  kv scaled by 6/8.17 (2.02 -> 1.48)
 // restores the tuned loop gain kv * wMax (was 2.02 * 21, now 1.48 * 28.6).
-const uint32_t CFG_VERSION = 14;
+// CFG_VERSION 15: trimDeg -1.5.  The front-mounted charging module shifts
+// the COM forward, causing a one-sided forward creep at trim 0; -1.5 deg
+// verified on the robot to greatly reduce it.
+const uint32_t CFG_VERSION = 15;
 const Config DEFAULTS = {CFG_VERSION,
                          {{1.60f, 0.30f, 0.18f, 1.48f, 0.0f, 0.0f},
                           {1.60f, 0.30f, 0.18f, 1.48f, 0.0f, 0.0f}},
-                         0.015f, 0.0f, WHEEL_NOLOAD_6V, 1, 0};
+                         0.015f, -1.5f, WHEEL_NOLOAD_6V, 1, 0};
 Config cfg = DEFAULTS;
 const char *SET_NAME[2] = {"imu", "ir"};
 uint8_t editSet = 0;
