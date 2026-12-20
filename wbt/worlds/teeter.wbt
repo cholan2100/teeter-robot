@@ -1,0 +1,405 @@
+#VRML_SIM R2027a utf8
+
+WorldInfo {
+  basicTimeStep 2.5
+}
+Viewpoint {
+  orientation -0.008721498549270207 0.00825524371569611 -0.9999278906072425 2.6383402746070836
+  position 0.5659513164291932 0.47339744736385125 0.2296463013363202
+  follow "Teeter"
+}
+Background {
+  skyColor [
+    0.42 0.58 0.76
+  ]
+}
+DirectionalLight {
+  ambientIntensity 0.45
+  direction -0.35 -0.45 -0.82
+  castShadows TRUE
+}
+DirectionalLight {
+  ambientIntensity 0.2
+  direction 0.55 0.35 -0.75
+  intensity 0.3
+}
+Solid {
+  translation 0 0 -0.025
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.96 0.87 0.7
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 4 4 0.05
+      }
+    }
+  ]
+  name "ground"
+  boundingObject Box {
+    size 4 4 0.05
+  }
+}
+Robot {
+  translation 0 0 0.0325
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.12 0.56 0.22
+        roughness 0.78
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/spine.obj"
+        ]
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.12 0.56 0.22
+        roughness 0.78
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/cheek.obj"
+        ]
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.12 0.56 0.22
+        roughness 0.78
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/rung_0.obj"
+        ]
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.12 0.56 0.22
+        roughness 0.78
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/rung_1.obj"
+        ]
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.12 0.56 0.22
+        roughness 0.78
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/shelf.obj"
+        ]
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.980392157 0.831372549 0.101960784
+        roughness 0.78
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/tt_gearbox.obj"
+        ]
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.721568627 0.721568627 0.749019608
+        roughness 0.78
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/tt_can.obj"
+        ]
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.101960784 0.101960784 0.109803922
+        roughness 0.78
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/battery_case.obj"
+        ]
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+        roughness 0.78
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/cells.obj"
+        ]
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.121568627 0.121568627 0.141176471
+        roughness 0.78
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/esp32.obj"
+        ]
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.101960784 0.250980392 0.650980392
+        roughness 0.78
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/imu.obj"
+        ]
+      }
+    }
+    Accelerometer {
+      translation -6.13081866e-19 -0.016937386 0.118007276
+      name "imu accelerometer"
+    }
+    Gyro {
+      translation -6.13081866e-19 -0.016937386 0.118007276
+      name "imu gyro"
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        dampingConstant 0.0004
+      }
+      device [
+        RotationalMotor {
+          name "drive motor"
+          maxVelocity 21
+          maxTorque 0.08
+        }
+        PositionSensor {
+          name "axle position"
+        }
+      ]
+      endPoint Solid {
+        rotation 0 1 0 0
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.949019608 0.949019608 0.929411765
+              roughness 0.78
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "../meshes/tt_shaft.obj"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.121568627 0.121568627 0.129411765
+              roughness 0.78
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "../meshes/tyre_l.obj"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.980392157 0.831372549 0.101960784
+              roughness 0.78
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "../meshes/rim_l.obj"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.121568627 0.121568627 0.129411765
+              roughness 0.78
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "../meshes/tyre_r.obj"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.980392157 0.831372549 0.101960784
+              roughness 0.78
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "../meshes/rim_r.obj"
+              ]
+            }
+          }
+        ]
+        name "driven axle and wheels"
+        boundingObject Group {
+          children [
+            Pose {
+              translation 0 0.026 0
+              rotation 1 0 0 1.57079632679
+              children [
+                Cylinder {
+                  height 0.026
+                  radius 0.0325
+                }
+              ]
+            }
+            Pose {
+              translation 0 -0.026 0
+              rotation 1 0 0 1.57079632679
+              children [
+                Cylinder {
+                  height 0.026
+                  radius 0.0325
+                }
+              ]
+            }
+          ]
+        }
+        physics Physics {
+          density -1
+          mass 0.045
+          centerOfMass [
+            0 0 0
+          ]
+          inertiaMatrix [
+            4.43784813e-05 2.40881933e-05 4.43784813e-05
+            2.48242841e-19 3.62978834e-26 -3.26276486e-19
+          ]
+        }
+      }
+    }
+  ]
+  name "Teeter"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 -0.01065 0.066
+        children [
+          Box {
+            size 0.064 0.0024 0.144
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.01065 0.02675
+        children [
+          Box {
+            size 0.037 0.0024 0.0655
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.007
+        children [
+          Box {
+            size 0.02244 0.0186 0.037
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.0396
+        rotation 1 0 0 1.57079632679
+        children [
+          Cylinder {
+            height 0.0282
+            radius 0.0102
+          }
+        ]
+      }
+      Pose {
+        translation 2.24606228e-18 -0.00152481411 0.09875
+        children [
+          Box {
+            size 0.041 0.0205 0.0775
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.01865 0.0895
+        children [
+          Box {
+            size 0.055 0.0016 0.028
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.01465 0.115
+        children [
+          Box {
+            size 0.021 0.0016 0.016
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.0583
+        children [
+          Box {
+            size 0.0268 0.0188 0.0024
+          }
+        ]
+      }
+      Pose {
+        translation 0.015 0 0.04725
+        children [
+          Box {
+            size 0.0024 0.0189 0.0245
+          }
+        ]
+      }
+      Pose {
+        translation -0.015 0 0.04725
+        children [
+          Box {
+            size 0.0024 0.0189 0.0245
+          }
+        ]
+      }
+    ]
+  }
+  physics Physics {
+    density -1
+    mass 0.208406162
+    centerOfMass [
+      -0.000169615191 -0.000492467403 0.0809955582
+    ]
+    inertiaMatrix [
+      0.000285211896 0.000294745179 3.80573886e-05
+      -6.43499733e-07 2.97612555e-07 8.21373626e-07
+    ]
+  }
+  controller "teeter_idle"
+}

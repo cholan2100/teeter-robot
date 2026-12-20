@@ -2,6 +2,7 @@
 # Versions are the ones the repository was last run with (Python 3.11).
 numpy>=2.4
 manifold3d
+trimesh
 mujoco>=4.0
 gymnasium>=1.4
 stable-baselines3>=2.9
